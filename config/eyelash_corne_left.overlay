@@ -1,0 +1,19 @@
+/* Left half = split central: the only half that runs zmk-ble-mouse-host. */
+
+/ {
+    mouse_host: mouse_host {
+        compatible = "zmk,ble-mouse-host";
+    };
+
+    mouse_host_listener {
+        compatible = "zmk,input-listener";
+        device = <&mouse_host>;
+    };
+
+    behaviors {
+        mhost: mhost {
+            compatible = "zmk,behavior-mouse-host-toggle";
+            #binding-cells = <1>;
+        };
+    };
+};

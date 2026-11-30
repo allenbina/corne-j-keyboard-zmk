@@ -2,6 +2,8 @@ manifest:
   remotes:
     - name: zmkfirmware
       url-base: https://github.com/zmkfirmware
+    - name: tadakado
+      url-base: https://github.com/tadakado
   projects:
     # ZMK main (Zephyr 4.1), pinned. Previous working setup: v0.3.0 + the old
     # eyelash_corne *board* -- see git history / tag before this branch.
@@ -9,5 +11,10 @@ manifest:
       remote: zmkfirmware
       revision: 08a86e6690e06399334f8f52eca558ff12a09fbd  # main @ 2026-11-28
       import: app/west.yml
+    # BLE mouse host: pair a BT mouse to the left (central) half; it follows the
+    # active BT profile / USB. Pinned for reproducibility (2026-11-30 HEAD).
+    - name: zmk-ble-mouse-host
+      remote: tadakado
+      revision: 7ee4784193e41f830a9aa4b5583980ded5644e77
   self:
     path: config

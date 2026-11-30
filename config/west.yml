@@ -2,18 +2,12 @@ manifest:
   remotes:
     - name: zmkfirmware
       url-base: https://github.com/zmkfirmware
-      # Additional modules containing boards/shields/custom code can be listed here as well.
-      # See:
-      # - https://zmk.dev/docs/features/modules
-      # - https://docs.zephyrproject.org/3.5.0/develop/west/manifest.html#projects
   projects:
-    - name: eyelash_corne
-      url: https://github.com/a741725193/zmk-new_corne
-      revision: a7d93082  # pinned before Dev1 board→shield breaking change (2026-06-05)
+    # ZMK main (Zephyr 4.1), pinned. Previous working setup: v0.3.0 + the old
+    # eyelash_corne *board* -- see git history / tag before this branch.
     - name: zmk
       remote: zmkfirmware
-      # revision: main
-      revision: v0.3.0
+      revision: 08a86e6690e06399334f8f52eca558ff12a09fbd  # main @ 2026-11-28
       import: app/west.yml
   self:
     path: config

@@ -19,4 +19,5 @@ include:
   - board: nice_nano//zmk
     shield: eyelash_corne_left nice_view
     snippet: zmk-usb-logging
+    cmake-args: -DCONFIG_BT_SMP_LOG_LEVEL_DBG=y
     artifact-name: eyelash_corne_left_LOGGING

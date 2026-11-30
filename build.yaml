@@ -15,3 +15,8 @@ include:
     artifact-name: eyelash_corne_studio_left
   - board: nice_nano//zmk
     shield: settings_reset
+  # Debug: left half with USB serial logging (mouse host diagnostics).
+  - board: nice_nano//zmk
+    shield: eyelash_corne_left nice_view
+    snippet: zmk-usb-logging
+    artifact-name: eyelash_corne_left_LOGGING

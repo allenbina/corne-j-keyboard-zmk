@@ -185,6 +185,11 @@
             bindings = <&kp NON_US_BACKSLASH>;
             key-positions = <40 41>;
         };
+
+        bootloader {
+            bindings = <&bootloader>;
+            key-positions = <0 5>;
+        };
     };
 
     keymap {

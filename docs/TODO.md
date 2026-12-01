@@ -66,6 +66,8 @@ down off, center unpair, right pair). Reload keymap-editor before editing.
       (same mechanism zmk-rgb-matrix uses), re-sent on split reconnect. Custom peripheral
       status screen keeps battery/link. Memory LCD: redraw only on change, ~no battery cost.
       Both halves flashed. Est. 1-2 days, low risk (display only).
+      Icon design chosen: see docs/mouse-status-icons.md (off = dotted outline, on/not
+      connected = X inside, connected = hollow outline, pairing = outline with plus).
 - [ ] (After the right-screen mouse status) Bongo Cat on the right screen, animating with
       typing speed. WPM is computed on the left; send it over the same left->right link
       (~1/s while typing). Frames: mctechnology17/zmk-nice-oled (505 stars, has a Bongo Cat

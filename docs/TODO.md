@@ -58,6 +58,13 @@ down off, center unpair, right pair). Reload keymap-editor before editing.
       21 LEDs/half → ~6–20 mA/half). Needs &ext_power EP_TOG key or a small patch
       to toggle ext power. Check whether CONFIG_ZMK_RGB_UNDERGLOW must be off.
       21 WS2812 per half (chain-length 21). Own branch, both halves flashed.
-- [ ] OLED mouse status icon
+- [ ] Mouse status on the RIGHT nice!view (replace the static balloon art): large mouse
+      icon/text for OFF / ON-not-connected / PAIRING / CONNECTED. State lives on the left
+      (central): needs (a) a small patch/fork of zmk-ble-mouse-host to publish its state
+      (no public getter/event today; &mhost only knows on/off) and (b) left->right sync,
+      e.g. a custom behavior invoked on the peripheral via zmk_split_central_invoke_behavior
+      (same mechanism zmk-rgb-matrix uses), re-sent on split reconnect. Custom peripheral
+      status screen keeps battery/link. Memory LCD: redraw only on change, ~no battery cost.
+      Both halves flashed. Est. 1-2 days, low risk (display only).
 - [ ] Reconnect backoff in the mouse module (~15 lines)
 - [ ] Latency measurement (direct vs through keyboard)

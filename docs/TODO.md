@@ -1,18 +1,18 @@
 # TODO — Corne projects
 
-Branch `notes` holds these docs only. Each project gets its own branch and its own
-findings file. One project at a time; nothing flashes without an approved test plan.
+Everything lives on `main` (docs in `docs/`). Work on a feature branch, merge to main.
+One project at a time; nothing flashes without an approved test plan.
 
-Current keyboard firmware (2026-11-30 evening): **branch `feat/mouse-host-main`**
-(ZMK main@08a86e6 / Zephyr 4.1 via fork allenbina/zmk-firmware @4b63635, mouse host,
-Pebble paired). Build #76. Both halves were settings_reset before this flash.
-Recovery: settings_reset on BOTH halves, then the build you want on both, re-pair
+Current firmware (2026-11-30): **main** (build #77+): ZMK main@08a86e6 / Zephyr 4.1 via
+fork allenbina/zmk-firmware @4b63635 (legacy pairing for the mouse, left only), BLE mouse
+host (Pebble paired). Archived dead end: tag `archive/mouse-host-v030`.
+Recovery: settings_reset on BOTH halves, then main's left/right builds, re-pair
 computers. See `docs/recovery.md`.
 
-Keymap (main 4575dc6 and mouse branch): default 4-way switch = BT (up 1, left 4,
-center CLR, right 2, down 3); arrows layer (hold mid-left thumb) switch = LEDs;
-layer 6 (hold left inner thumb) switch = mouse (up on, down off, center unpair,
-right pair). Reload keymap-editor before editing (it overwrote changes twice).
+Keymap: layer 0 4-way switch = BT (up 1, left 4, center CLR, right 2, down 3); layer 3
+(hold right thumb/Delete) = mouse keys IJKL + S/D/F clicks; layer 4 (hold mid-left
+thumb) switch = LEDs; layer 6 (hold left inner thumb/Enter) switch = Pebble (up on,
+down off, center unpair, right pair). Reload keymap-editor before editing.
 
 ## 1. Wireless flashing — `docs/wireless-flashing.md` (ON HOLD)
 - [x] Left bootloader: Adafruit UF2 0.6.0, nRF52840-nicenano, S140 6.1.1
@@ -26,7 +26,7 @@ right pair). Reload keymap-editor before editing (it overwrote changes twice).
 
 ## 3. ZMK upgrade v0.3.0 → main — `docs/zmk-upgrade.md`
 - [x] Built and tested; now running via the mouse branch
-- [ ] Merge plan: main is still v0.3.0 (keymap-editor commits land there)
+- [x] main is on ZMK main since the mouse-host merge
 
 ## 4. Mouse host — `docs/mouse-host.md`
 - [x] Pebble M350 works through the keyboard on ZMK main (2026-11-30): legacy pairing,
@@ -35,7 +35,7 @@ right pair). Reload keymap-editor before editing (it overwrote changes twice).
       request never sent on Zephyr 3.5 (no ATT timeout); not root-caused; abandoned
 - [ ] Re-pair computers; test mouse follows profile switches
 - [ ] Flash normal (non-LOGGING) left build for daily use
-- [ ] Decide how this reaches main (main is v0.3.0)
+- [x] Merged to main (2026-11-30)
 
 ## 5. Later
 - [ ] RGB effects: gudzpoz/zmk-rgb-matrix (MIT, ZMK main/Zephyr 4.1 only, new, 2★).

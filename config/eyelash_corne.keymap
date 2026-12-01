@@ -245,10 +245,10 @@
 
         arrows {
             bindings = <
-&kp TILDE  &trans        &trans        &trans      &trans            &trans                    &trans          &kp PAGE_UP    &kp HOME    &kp UP            &kp END            &kp PG_UP      &kp EQUAL
-&trans     &kp LEFT_WIN  &kp LEFT_ALT  &kp LSHIFT  &kp LEFT_CONTROL  &trans            &trans  &trans  &trans  &kp PAGE_DOWN  &kp LEFT    &kp DOWN          &kp RIGHT          &kp PAGE_DOWN  &kp PLUS
-&trans     &trans        &trans        &trans      &trans            &trans  &trans            &trans          &trans         &trans      &kp LEFT_BRACKET  &kp RIGHT_BRACKET  &trans         &trans
-                                       &trans      &trans            &trans                                    &trans         &kp DELETE  &trans
+&kp C_BRIGHTNESS_INC  &trans        &trans        &trans      &trans            &kp C_VOLUME_UP                      &trans          &kp PAGE_UP    &kp HOME    &kp UP            &kp END            &kp PG_UP      &kp EQUAL
+&kp C_BRIGHTNESS_DEC  &kp LEFT_WIN  &kp LEFT_ALT  &kp LSHIFT  &kp LEFT_CONTROL  &kp C_VOLUME_DOWN            &trans  &trans  &trans  &kp PAGE_DOWN  &kp LEFT    &kp DOWN          &kp RIGHT          &kp PAGE_DOWN  &kp PLUS
+&trans                &trans        &trans        &trans      &trans            &kp K_MUTE         &trans            &trans          &trans         &trans      &kp LEFT_BRACKET  &kp RIGHT_BRACKET  &trans         &trans
+                                                  &trans      &trans            &trans                                               &trans         &kp DELETE  &trans
             >;
         };
 

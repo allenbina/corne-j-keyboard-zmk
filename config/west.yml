@@ -4,6 +4,8 @@ manifest:
       url-base: https://github.com/zmkfirmware
     - name: tadakado
       url-base: https://github.com/tadakado
+    - name: allenbina
+      url-base: https://github.com/allenbina
       # Additional modules containing boards/shields/custom code can be listed here as well.
       # See:
       # - https://zmk.dev/docs/features/modules
@@ -12,10 +14,14 @@ manifest:
     - name: eyelash_corne
       url: https://github.com/a741725193/zmk-new_corne
       revision: a7d93082  # pinned before Dev1 board→shield breaking change (2026-06-05)
+    # ZMK v0.3.0 + opt-in LE legacy pairing for outgoing links (needed for the
+    # Logitech Pebble/M720, which don't support LE Secure Connections).
+    # Fork allenbina/zmk-firmware branch v0.3.0-legacy-outgoing-pair.
+    # Revert: remote zmkfirmware, revision v0.3.0 (bonds reset once each way).
     - name: zmk
-      remote: zmkfirmware
-      # revision: main
-      revision: v0.3.0
+      remote: allenbina
+      repo-path: zmk-firmware
+      revision: 672778cddce17f6c1b2e624a22e8c8effa45814c
       import: app/west.yml
     # BLE mouse host (left/central half only). Pinned for reproducibility.
     - name: zmk-ble-mouse-host

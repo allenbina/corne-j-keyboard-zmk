@@ -15,3 +15,9 @@ include:
     shield: settings_reset
     #snippet: zmk-usb-logging
  
+  # Debug: left half with USB serial logging + Bluetooth pairing (SMP) debug.
+  - board: eyelash_corne_left
+    shield: nice_view
+    snippet: zmk-usb-logging
+    cmake-args: -DCONFIG_BT_SMP_LOG_LEVEL_DBG=y
+    artifact-name: eyelash_corne_left_LOGGING

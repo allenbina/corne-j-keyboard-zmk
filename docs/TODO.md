@@ -38,6 +38,12 @@ down off, center unpair, right pair). Reload keymap-editor before editing.
 - [x] Merged to main (2026-11-30)
 
 ## 5. Later
+- [ ] Output switch key (USB vs Bluetooth): the old `&out OUT_BLE` (layer 2, X; and
+      `&out OUT_USB` on Z back in 2024) was overwritten by F2 in the 5af56d6 keymap-editor
+      save, and the settings resets erased the saved "prefer BLE" choice — so when plugged
+      into a computer by USB it now always types over USB. Add `&out OUT_TOG` (e.g. layer 4
+      switch left, free) or OUT_BLE/OUT_USB, press once (choice persists until a reset).
+      Workaround: unplug, or charge from a charger (not a computer).
 - [ ] Layer 3 mouse speed (planned 2026-11-30, stock ZMK input-listener layer overrides):
       remove F keys from layer 3 (all on layer 2); 3 left thumb keys on layer 3 = &mo SNIPER
       (new empty layer; overrides on &mmv_input_listener AND mouse_host_listener scale to

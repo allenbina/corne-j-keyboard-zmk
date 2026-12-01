@@ -38,6 +38,13 @@ down off, center unpair, right pair). Reload keymap-editor before editing.
 - [x] Merged to main (2026-11-30)
 
 ## 5. Later
+- [ ] Layer 3 mouse speed (planned 2026-11-30, stock ZMK input-listener layer overrides):
+      remove F keys from layer 3 (all on layer 2); 3 left thumb keys on layer 3 = &mo SNIPER
+      (new empty layer; overrides on &mmv_input_listener AND mouse_host_listener scale to
+      ~1/4 — note mmv base scaler is 2/1, an override replaces it unless process-next);
+      U = slower / O = faster (left/right of I = up): toggles (&tog SLOW 1/2, &tog FAST 2x)
+      vs hold — undecided; speeds adjustable. Stepwise DPI would need a module
+      (cormoran/zmk-module-runtime-input-processor, unreviewed).
 - [ ] RGB effects: gudzpoz/zmk-rgb-matrix (MIT, ZMK main/Zephyr 4.1 only, new, 2â˜…).
       Code reviewed 2026-11-30: solid (low-prio own workqueue, static scenes sleep,
       debounced settings, idle/sleep handling, tests pass). BLOCKER: never touches

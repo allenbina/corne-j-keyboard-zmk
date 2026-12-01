@@ -66,5 +66,10 @@ down off, center unpair, right pair). Reload keymap-editor before editing.
       (same mechanism zmk-rgb-matrix uses), re-sent on split reconnect. Custom peripheral
       status screen keeps battery/link. Memory LCD: redraw only on change, ~no battery cost.
       Both halves flashed. Est. 1-2 days, low risk (display only).
+- [ ] (After the right-screen mouse status) Bongo Cat on the right screen, animating with
+      typing speed. WPM is computed on the left; send it over the same left->right link
+      (~1/s while typing). Frames: mctechnology17/zmk-nice-oled (505 stars, has a Bongo Cat
+      WPM widget for the central screen; check ZMK main compatibility). Small extra battery
+      while typing (redraws). Est. +1 day once the screen and link exist.
 - [ ] Reconnect backoff in the mouse module (~15 lines)
 - [ ] Latency measurement (direct vs through keyboard)

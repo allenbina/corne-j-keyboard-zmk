@@ -1,6 +1,27 @@
 # Wireless (BLE OTA) flashing — findings
 
-Status: researched only (2026-11-30). Nothing built or tested.
+Status: **WORKING for the left half** (2026-11-30). Bootloader 0.6.0 unchanged.
+
+## How it's set up
+- `main` commit eab8d38: `&ota` = `zmk,behavior-reset` `type = <0xA8>`; combo
+  **Tab + G** (positions 13 18). Combos run on the central → left half only.
+  Right half would need a non-combo key physically on the right (combo.c sets
+  source LOCAL; reset is event-source local). Right half rarely needs updating
+  (keymap changes only need the left).
+- In update mode the left half advertises as `AdaDFU`, address = keyboard address + 1
+  (`D0:97:17:27:B6:C0` vs normal `…B6:BF`), service 00001530-….
+- Windows tool: `Downloads\corne-wireless-flash\` — "Open Flasher.cmd" runs
+  recrof/nrf_dfu_py `dfu_gui.py` (source copy + own venv), patched to append its log
+  to `logs\flasher-YYYY-MM-DD.log`. HOWTO.txt has the steps.
+- Package: CI .uf2 → hex (UF2 blocks, family 0xADA52840, app 0x26000–0x7EDFF for
+  build #67) → `adafruit-nrfutil dfu genpkg --dev-type 0x0052 --sd-req 0x00B6
+  --application x.hex x-dfu.zip`. Currently done by hand; TODO: CI step.
+
+## Gotchas seen
+- Selecting the normal "Eyelash Corne" (…BF) makes the tool try a "buttonless jump"
+  (characteristic 1531 not found) and fail — press Tab+G FIRST, then scan, then pick …C0.
+- Picking a GitHub artifact zip fails ("Could not auto-detect firmware files") —
+  needs the DFU package zip.
 
 ## Likely path (no bootloader change)
 - nice!nano-class Adafruit nRF52 bootloader has BLE OTA DFU built in: GPREGRET

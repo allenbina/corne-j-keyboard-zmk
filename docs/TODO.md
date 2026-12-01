@@ -8,10 +8,12 @@ Recovery (if halves stop talking): settings_reset on BOTH halves, then #60 left/
 re-pair computers. See `docs/recovery.md`.
 
 ## 1. Wireless flashing — `docs/wireless-flashing.md` (do first; makes the rest easier)
-- [ ] Read `INFO_UF2.TXT` from each half's NICENANO drive (bootloader version, Board-ID, SoftDevice)
-- [ ] Decide base branch: `main` (keymap-only change) vs `feat/zmk-main` (needs a module)
-- [ ] Branch, add `0xA8` reset key on both halves, flash once over USB
-- [ ] CI step to produce the DFU `.zip`; test Windows push (nrf_dfu_py) on one half
+- [x] Left bootloader: Adafruit UF2 0.6.0, nRF52840-nicenano, S140 6.1.1
+- [x] Tab+G combo → BLE update mode (main eab8d38, build #67), left half
+- [x] Wireless update of the left half from Windows GUI — worked 2026-11-30
+- [ ] CI step that also outputs the DFU `.zip` (today it's converted by hand)
+- [ ] Confirm right half bootloader (INFO_UF2.TXT) next time it's on USB
+- [ ] Optional: right-half update key (needs a non-combo key on the right half)
 
 ## 2. Keymap editing workflow — `docs/keymap-editor.md`
 - [ ] Switch keymap-editor to FileSystem mode on the local clone + push script

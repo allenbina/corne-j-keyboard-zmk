@@ -45,10 +45,10 @@ layers:
   - {t: '`', s: '~'}
   - $$mdi:apple-keyboard-option$$
   - arrows
-  - {t: '$$mdi:keyboard-return$$', h: '6'}
-  - {t: '$$mdi:keyboard-space$$', h: SYMBOL}
+  - {t: '$$mdi:keyboard-return$$', h: numpad}
+  - {t: '$$mdi:keyboard-space$$', h: num}
   - {t: '$$mdi:backspace$$', type: backspace}
-  - {t: '$$mdi:backspace-reverse-outline$$', h: Func}
+  - {t: '$$mdi:backspace-reverse-outline$$', h: mouse}
   NUMBER:
   - {t: '$$mdi:transfer$$', type: trans}
   - {t: '1', s: '!'}
@@ -98,7 +98,7 @@ layers:
   - INS
   - {t: '$$mdi:backspace$$', type: backspace}
   - $$mdi:backspace-reverse-outline$$
-  SYMBOL:
+  num:
   - {t: '$$mdi:transfer$$', type: trans}
   - '!'
   - '@'
@@ -147,7 +147,7 @@ layers:
   - {t: '$$mdi:keyboard-return$$', type: held}
   - {t: '$$mdi:transfer$$', type: trans}
   - F12
-  Func:
+  mouse:
   - '&studio_unlock'
   - F1
   - F2
@@ -294,7 +294,7 @@ layers:
   - {t: '$$mdi:transfer$$', type: trans}
   - {t: '$$mdi:transfer$$', type: trans}
   - {t: '$$mdi:transfer$$', type: trans}
-  '6':
+  numpad:
   - {t: '$$mdi:transfer$$', type: trans}
   - {t: '$$mdi:transfer$$', type: trans}
   - {t: '$$mdi:transfer$$', type: trans}

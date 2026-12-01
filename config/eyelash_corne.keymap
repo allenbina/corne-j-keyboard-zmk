@@ -251,7 +251,7 @@
             display-name = "Func";
             bindings = <
 &studio_unlock  &kp F1      &kp F2     &kp F3       &kp F4          &kp F5                                &mmv MOVE_UP                     &kp F6       &kp F7          &mmv MOVE_UP    &kp F9        &kp F10          &kp F11
-&trans          &trans      &mkp MCLK  &mkp RCLK    &mkp LCLK       &trans                &mmv MOVE_LEFT  &mkp LCLK       &mmv MOVE_RIGHT  &bootloader  &mmv MOVE_LEFT  &mmv MOVE_DOWN  &mmv MOVE_UP  &kp PRINTSCREEN  &kp F12
+&trans          &trans      &mkp MCLK  &mkp RCLK    &mkp LCLK       &trans                &mmv MOVE_LEFT  &mkp LCLK       &mmv MOVE_RIGHT  &trans  &mmv MOVE_LEFT  &mmv MOVE_DOWN  &mmv MOVE_RIGHT  &kp PRINTSCREEN  &kp F12
 &trans          &sys_reset  &trans     &bootloader  &studio_unlock  &trans  &kp C_MUTE                    &mmv MOVE_DOWN                   &trans       &trans          &bootloader     &sys_reset    &kp SCROLLLOCK   &kp PAUSE_BREAK
                                        &trans       &trans          &trans                                                                 &trans       &trans          &trans
             >;

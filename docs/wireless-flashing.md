@@ -25,9 +25,13 @@ UF2 mode (0x57) returns to the app if USB doesn't enumerate within 3 s
 (bootloader `main.c` ~L338). On battery without a cable that looks like a reset.
 Unconfirmed for this board.
 
-## Unknown — check first (non-destructive)
-- Each half's `INFO_UF2.TXT` (double-tap reset with USB): bootloader version,
-  Board-ID (expect `nRF52840-nicenano`), SoftDevice. Pre-0.10 reportedly flaky over OTA.
+## Bootloader check (INFO_UF2.TXT)
+- LEFT half (2026-11-30): `UF2 Bootloader 0.6.0`, Model nice!nano,
+  Board-ID `nRF52840-nicenano`, SoftDevice S140 6.1.1, Date Jun 19 2021.
+  → Adafruit bootloader with OTA (0xA8) path; Board-ID matches official nice!nano
+  update files. Old: 0.11.0 is current; pre-0.10 reportedly flaky over OTA
+  (third-party claim, unverified).
+- RIGHT half: not checked yet (assumed identical).
 
 ## Recovery
 Interrupted transfer → bootloader stays in DFU, retry. No valid app → USB UF2 as

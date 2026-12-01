@@ -4,12 +4,18 @@ manifest:
       url-base: https://github.com/zmkfirmware
     - name: tadakado
       url-base: https://github.com/tadakado
+    - name: allenbina
+      url-base: https://github.com/allenbina
   projects:
     # ZMK main (Zephyr 4.1), pinned. Previous working setup: v0.3.0 + the old
     # eyelash_corne *board* -- see git history / tag before this branch.
+    # ZMK main@08a86e6 (Zephyr 4.1) + opt-in LE legacy pairing for outgoing links
+    # (Pebble/M720 have no LE Secure Connections). Fork allenbina/zmk-firmware
+    # branch mouse-host-legacy-pair. Revert: remote zmkfirmware, revision 08a86e6...
     - name: zmk
-      remote: zmkfirmware
-      revision: 08a86e6690e06399334f8f52eca558ff12a09fbd  # main @ 2026-11-28
+      remote: allenbina
+      repo-path: zmk-firmware
+      revision: 4b63635c37c3eca034e606889174872b4ea8b4a1
       import: app/west.yml
     # BLE mouse host: pair a BT mouse to the left (central) half; it follows the
     # active BT profile / USB. Pinned for reproducibility (2026-11-30 HEAD).

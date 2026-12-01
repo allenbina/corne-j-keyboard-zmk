@@ -227,7 +227,7 @@
         };
 
         raise_layer {
-            display-name = "SYMBOL";
+            display-name = "num";
             bindings = <
 &trans  &kp EXCL      &kp AT        &kp HASH      &kp DLLR      &kp PRCNT                            &mmv MOVE_UP                     &kp CARET     &kp AMPS  &kp ASTRK  &kp LPAR  &kp RPAR  &kp EQUAL
 &trans  &kp NUMBER_1  &kp NUMBER_2  &kp NUMBER_3  &kp NUMBER_4  &kp N5               &mmv MOVE_LEFT  &mkp LCLK       &mmv MOVE_RIGHT  &kp NUMBER_6  &kp N7    &kp N8     &kp N9    &kp N0    &kp GRAVE
@@ -239,7 +239,7 @@
         };
 
         layer_3 {
-            display-name = "Func";
+            display-name = "mouse";
             bindings = <
 &studio_unlock  &kp F1      &kp F2     &kp F3       &kp F4          &kp F5                                &mmv MOVE_UP                     &kp F6       &kp F7          &mmv MOVE_UP    &kp F9        &kp F10          &kp F11
 &trans          &trans      &mkp MCLK  &mkp RCLK    &mkp LCLK       &trans                &mmv MOVE_LEFT  &mkp LCLK       &mmv MOVE_RIGHT  &trans  &mmv MOVE_LEFT  &mmv MOVE_DOWN  &mmv MOVE_RIGHT  &kp PRINTSCREEN  &kp F12
@@ -251,6 +251,7 @@
         };
 
         arrows {
+            display-name = "arrows";
             bindings = <
 &kp C_BRIGHTNESS_INC  &trans        &trans        &trans      &trans            &kp C_VOLUME_UP                      &rgb_ug RGB_ON          &kp PAGE_UP    &kp HOME    &kp UP            &kp END            &kp PG_UP      &kp EQUAL
 &kp C_BRIGHTNESS_DEC  &kp LEFT_WIN  &kp LEFT_ALT  &kp LSHIFT  &kp LEFT_CONTROL  &kp C_VOLUME_DOWN            &rgb_ug RGB_BRD  &rgb_ug RGB_EFF  &rgb_ug RGB_BRI  &kp PAGE_DOWN  &kp LEFT    &kp DOWN          &kp RIGHT          &kp PAGE_DOWN  &kp PLUS
@@ -269,6 +270,7 @@
         };
 
         layer_6 {
+            display-name = "numpad";
             bindings = <
 &trans  &trans  &trans          &kp UP_ARROW    &trans            &trans                    &mhost MH_ON          &kp SLASH     &kp N7        &kp N8        &kp N9        &kp ASTERISK  &kp BACKSPACE
 &trans  &trans  &kp LEFT_ARROW  &kp DOWN        &kp RIGHT         &trans            &trans  &mhost MH_UNPAIR  &mhost MH_PAIR  &kp SLASH     &kp NUMBER_4  &kp N5        &kp NUMBER_6  &kp MINUS     &trans

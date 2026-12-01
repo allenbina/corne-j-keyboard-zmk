@@ -2,6 +2,8 @@ manifest:
   remotes:
     - name: zmkfirmware
       url-base: https://github.com/zmkfirmware
+    - name: tadakado
+      url-base: https://github.com/tadakado
       # Additional modules containing boards/shields/custom code can be listed here as well.
       # See:
       # - https://zmk.dev/docs/features/modules
@@ -15,5 +17,9 @@ manifest:
       # revision: main
       revision: v0.3.0
       import: app/west.yml
+    # BLE mouse host (left/central half only). Pinned for reproducibility.
+    - name: zmk-ble-mouse-host
+      remote: tadakado
+      revision: 7ee4784193e41f830a9aa4b5583980ded5644e77
   self:
     path: config

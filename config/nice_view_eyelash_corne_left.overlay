@@ -1,0 +1,21 @@
+/* Left half (split central) with the nice_view shield: the only build that runs
+ * zmk-ble-mouse-host. Named nice_view_<board> so ZMK applies it to the normal and
+ * Studio left builds but NOT to the settings_reset build. */
+
+/ {
+    mouse_host: mouse_host {
+        compatible = "zmk,ble-mouse-host";
+    };
+
+    mouse_host_listener {
+        compatible = "zmk,input-listener";
+        device = <&mouse_host>;
+    };
+
+    behaviors {
+        mhost: mhost {
+            compatible = "zmk,behavior-mouse-host-toggle";
+            #binding-cells = <1>;
+        };
+    };
+};

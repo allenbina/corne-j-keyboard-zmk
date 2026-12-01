@@ -1,0 +1,11 @@
+/* settings_reset build: stub &mhost in case the shared keymap is compiled here.
+ * Never invoked. Keeps the mouse host out of the reset firmware. */
+
+/ {
+    behaviors {
+        mhost: mhost {
+            compatible = "zmk,behavior-key-press";
+            #binding-cells = <1>;
+        };
+    };
+};

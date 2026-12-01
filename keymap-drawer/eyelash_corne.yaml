@@ -376,5 +376,7 @@ combos:
   k: \
 - p: [0, 5]
   k: $$mdi:progress-download$$
+- p: [13, 18]
+  k: '&ota'
 - p: [42, 47]
   k: '&SHIFTCAPS'

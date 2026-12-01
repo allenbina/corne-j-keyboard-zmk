@@ -2,18 +2,25 @@ manifest:
   remotes:
     - name: zmkfirmware
       url-base: https://github.com/zmkfirmware
-      # Additional modules containing boards/shields/custom code can be listed here as well.
-      # See:
-      # - https://zmk.dev/docs/features/modules
-      # - https://docs.zephyrproject.org/3.5.0/develop/west/manifest.html#projects
+    - name: tadakado
+      url-base: https://github.com/tadakado
+    - name: allenbina
+      url-base: https://github.com/allenbina
   projects:
-    - name: eyelash_corne
-      url: https://github.com/a741725193/zmk-new_corne
-      revision: a7d93082  # pinned before Dev1 board→shield breaking change (2026-06-05)
+    # ZMK main (Zephyr 4.1), pinned. Previous working setup: v0.3.0 + the old
+    # eyelash_corne *board* -- see git history / tag before this branch.
+    # ZMK main@08a86e6 (Zephyr 4.1) + opt-in LE legacy pairing for outgoing links
+    # (Pebble/M720 have no LE Secure Connections). Fork allenbina/zmk-firmware
+    # branch mouse-host-legacy-pair. Revert: remote zmkfirmware, revision 08a86e6...
     - name: zmk
-      remote: zmkfirmware
-      # revision: main
-      revision: v0.3.0
+      remote: allenbina
+      repo-path: zmk-firmware
+      revision: 4b63635c37c3eca034e606889174872b4ea8b4a1
       import: app/west.yml
+    # BLE mouse host: pair a BT mouse to the left (central) half; it follows the
+    # active BT profile / USB. Pinned for reproducibility (2026-11-30 HEAD).
+    - name: zmk-ble-mouse-host
+      remote: tadakado
+      revision: 7ee4784193e41f830a9aa4b5583980ded5644e77
   self:
     path: config

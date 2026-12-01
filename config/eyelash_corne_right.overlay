@@ -1,0 +1,12 @@
+/* Right half = split peripheral. The shared keymap references &mhost, so the
+ * label must exist here for the devicetree to compile. A peripheral never runs
+ * keymap behaviors (the central does), so this stub is never invoked. */
+
+/ {
+    behaviors {
+        mhost: mhost {
+            compatible = "zmk,behavior-key-press";
+            #binding-cells = <1>;
+        };
+    };
+};

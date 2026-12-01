@@ -6,7 +6,6 @@
 #include <behaviors.dtsi>
 #include <dt-bindings/zmk/bt.h>
 #include <dt-bindings/zmk/keys.h>
-#include <dt-bindings/zmk/outputs.h>
 #include <dt-bindings/zmk/pointing.h>
 #include <dt-bindings/zmk/rgb.h>
 
@@ -79,13 +78,6 @@
             bindings = <&kp ESCAPE>, <&kp TILDE>;
 
             mods = <(MOD_LSFT|MOD_RSFT)>;
-        };
-
-        ota: ota_dfu {
-            compatible = "zmk,behavior-reset";
-            label = "OTA_DFU";
-            #binding-cells = <0>;
-            type = <0xA8>;
         };
     };
 
@@ -198,9 +190,9 @@
             key-positions = <0 5>;
         };
 
-        ota_dfu {
-            bindings = <&ota>;
-            key-positions = <13 18>;
+        caps {
+            bindings = <&SHIFTCAPS>;
+            key-positions = <42 47>;
         };
     };
 
@@ -210,10 +202,10 @@
         default_layer {
             display-name = "QWERTY";
             bindings = <
-&esc_tilde        &kp Q            &kp W            &kp E              &kp R                 &kp T                                   &bt BT_SEL 1                &kp Y        &kp U                 &kp I               &kp O             &kp P                &kp MINUS
-&kp TAB           &HML LEFT_GUI A  &HML LEFT_ALT S  &HML LEFT_SHIFT D  &HML RIGHT_CONTROL F  &kp G                     &bt BT_SEL 4  &bt BT_CLR    &bt BT_SEL 2  &kp H        &HMR RIGHT_CONTROL J  &HMR RIGHT_SHIFT K  &HMR RIGHT_ALT L  &HMR RIGHT_WIN SEMI  &kp SQT
-&kp LEFT_CONTROL  &kp Z            &kp X            &kp C              &kp V                 &kp B        &kp SPACE                  &bt BT_SEL 3                &kp N        &kp M                 &kp COMMA           &kp DOT           &kp FSLH             &kp GRAVE
-                                                    &kp LEFT_ALT       &mo 4                 &lt 6 ENTER                                                         &lt 2 SPACE  &kp BACKSPACE         &lt 3 DELETE
+&esc_tilde        &kp Q            &kp W            &kp E              &kp R                 &kp T                                      &rgb_ug RGB_ON                    &kp Y        &kp U                 &kp I               &kp O             &kp P                &kp MINUS
+&kp TAB           &HML LEFT_GUI A  &HML LEFT_ALT S  &HML LEFT_SHIFT D  &HML RIGHT_CONTROL F  &kp G                     &rgb_ug RGB_BRD  &rgb_ug RGB_EFF  &rgb_ug RGB_BRI  &kp H        &HMR RIGHT_CONTROL J  &HMR RIGHT_SHIFT K  &HMR RIGHT_ALT L  &HMR RIGHT_WIN SEMI  &kp SQT
+&kp LEFT_CONTROL  &kp Z            &kp X            &kp C              &kp V                 &kp B        &kp SPACE                     &rgb_ug RGB_OFF                   &kp N        &kp M                 &kp COMMA           &kp DOT           &kp FSLH             &kp GRAVE
+                                                    &kp LEFT_ALT       &mo 4                 &lt 6 ENTER                                                                  &lt 2 SPACE  &kp BACKSPACE         &lt 3 DELETE
             >;
 
             sensor-bindings = <&inc_dec_kp C_VOLUME_UP C_VOLUME_DOWN>;
@@ -236,8 +228,8 @@
             bindings = <
 &trans  &kp EXCL      &kp AT        &kp HASH      &kp DLLR      &kp PRCNT                            &mmv MOVE_UP                     &kp CARET     &kp AMPS  &kp ASTRK  &kp LPAR  &kp RPAR  &kp EQUAL
 &trans  &kp NUMBER_1  &kp NUMBER_2  &kp NUMBER_3  &kp NUMBER_4  &kp N5               &mmv MOVE_LEFT  &mkp LCLK       &mmv MOVE_RIGHT  &kp NUMBER_6  &kp N7    &kp N8     &kp N9    &kp N0    &kp GRAVE
-&trans  &trans        &out OUT_BLE  &trans        &trans        &trans     &trans                    &mmv MOVE_DOWN                   &kp UNDER     &kp PLUS  &kp LBRC   &kp RBRC  &kp PIPE  &kp TILDE
-                                    &trans        &trans        &kp SPACE                                                             &kp RET       &trans    &trans
+&trans  &kp F1        &kp F2        &kp F3        &kp F4        &kp F5     &trans                    &mmv MOVE_DOWN                   &kp F6        &kp F7    &kp F8     &kp F9    &kp F10   &kp F11
+                                    &trans        &trans        &kp SPACE                                                             &kp RET       &trans    &kp F12
             >;
 
             sensor-bindings = <&scroll_encoder>;
@@ -246,10 +238,10 @@
         layer_3 {
             display-name = "Func";
             bindings = <
-&studio_unlock  &kp F1      &kp F2     &kp F3       &kp F4     &kp F5                                  &mmv MOVE_UP                     &kp F6       &kp F7     &kp F8       &kp F9      &kp F10          &kp F11
-&trans          &trans      &mkp LCLK  &mkp MCLK    &mkp RCLK  &mkp MB4                &mmv MOVE_LEFT  &mkp LCLK       &mmv MOVE_RIGHT  &bootloader  &mkp LCLK  &mkp MCLK    &mkp RCLK   &kp PRINTSCREEN  &kp F12
-&trans          &sys_reset  &trans     &bootloader  &trans     &mkp MB5  &kp C_MUTE                    &mmv MOVE_DOWN                   &trans       &trans     &bootloader  &sys_reset  &kp SCROLLLOCK   &kp PAUSE_BREAK
-                                       &trans       &trans     &trans                                                                   &trans       &trans     &trans
+&studio_unlock  &kp F1      &kp F2     &kp F3       &kp F4          &kp F5                                &mmv MOVE_UP                     &kp F6       &kp F7          &mmv MOVE_UP    &kp F9        &kp F10          &kp F11
+&trans          &trans      &mkp MCLK  &mkp RCLK    &mkp LCLK       &trans                &mmv MOVE_LEFT  &mkp LCLK       &mmv MOVE_RIGHT  &bootloader  &mmv MOVE_LEFT  &mmv MOVE_DOWN  &mmv MOVE_UP  &kp PRINTSCREEN  &kp F12
+&trans          &sys_reset  &trans     &bootloader  &studio_unlock  &trans  &kp C_MUTE                    &mmv MOVE_DOWN                   &trans       &trans          &bootloader     &sys_reset    &kp SCROLLLOCK   &kp PAUSE_BREAK
+                                       &trans       &trans          &trans                                                                 &trans       &trans          &trans
             >;
 
             sensor-bindings = <&scroll_encoder>;

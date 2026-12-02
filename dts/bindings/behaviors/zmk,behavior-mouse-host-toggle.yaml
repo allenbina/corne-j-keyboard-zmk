@@ -1,5 +1,0 @@
-description: Turn zmk-ble-mouse-host on/off at runtime (keeps the mouse bond), pair, unpair
-
-compatible: "zmk,behavior-mouse-host-toggle"
-
-include: one_param.yaml

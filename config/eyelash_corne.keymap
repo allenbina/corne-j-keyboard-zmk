@@ -80,6 +80,12 @@
             mods = <(MOD_LSFT|MOD_RSFT)>;
         };
 
+        ota: ota_dfu {
+            compatible = "zmk,behavior-reset";
+            label = "OTA_DFU";
+            #binding-cells = <0>;
+            type = <0xA8>;
+        };
     };
 
     rgb_encoder: rgb_encoder {
@@ -191,6 +197,10 @@
             key-positions = <0 5>;
         };
 
+        ota_dfu {
+            bindings = <&ota>;
+            key-positions = <13 18>;
+        };
 
         caps {
             bindings = <&SHIFTCAPS>;

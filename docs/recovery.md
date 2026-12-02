@@ -26,3 +26,23 @@ then that half's normal firmware. Both halves on, close together.
 Computer still lists "Eyelash Corne" but its link is dead: remove it from the
 computer's Bluetooth list, select the profile on the keyboard (clear it with the
 center click if needed), pair again.
+
+## Reset BOTH halves together (2026-12-02)
+Resetting only the left half (settings_reset) leaves the right half holding the old
+left-right bond: the right half then refuses to re-pair and its keys are dead. Fix:
+settings_reset on the RIGHT half, then its normal firmware, both halves on and close.
+No keymap shortcut can do this: the right half only forwards key positions to the left
+(central), which runs the keymap, so nothing on the right works while disconnected.
+Do settings_reset on both halves whenever one is reset, or whenever bond format changes.
+
+## Reading the keyboard's Bluetooth log from the PC
+Flash the logging build (`eyelash_corne_left_LOGGING.uf2`) to the left half and plug it
+in. Windows shows an extra serial port (COM12 on victus); the normal build has no COM
+port (also how to tell which build is running). Read it at 115200 with DTR on, then try
+pairing from another device; plugging in USB does not stop Bluetooth pairing, it only
+sends typing over USB. Flash the normal build back for daily use (logging costs battery).
+
+## Old firmware (ZMK v0.3.0) in Downloads
+Files named `nice_view-eyelash_corne_*-zmk.uf2` are v0.3.0 (firmware(6)=#60 oldest,
+corne-main-67-ota/firmware(1)=#67 with Tab+G update, firmware(2)/(3) after the
+keymap-editor save that dropped BT keys). `...nice_nano__zmk-zmk.uf2` is ZMK main.

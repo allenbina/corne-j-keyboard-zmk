@@ -33,9 +33,12 @@ down off, center unpair, right pair). Reload keymap-editor before editing.
       bond, HID discovery, layout rid=2 len=8B X/Y 12-bit, 3 subscriptions
 - [x] v0.3.0 attempt (branch feat/mouse-host-v030) failed: characteristic discovery
       request never sent on Zephyr 3.5 (no ATT timeout); not root-caused; abandoned
-- [ ] Re-pair computers; test mouse follows profile switches
-- [ ] Flash normal (non-LOGGING) left build for daily use
+- [x] Re-pair computers; test mouse follows profile switches (works, 2026-11-30)
+- [x] Flash normal (non-LOGGING) left build for daily use (confirmed via USB: no COM port)
 - [x] Merged to main (2026-11-30)
+- [ ] **Work-laptop pairing breaks on the mouse build** (2026-12-02): stock ZMK works,
+      our changes break it; suspect BT_SMP_SC_PAIR_ONLY=n (untested). Details and bisect
+      branches in docs/mouse-host.md. Keyboard currently on the stock test build (no mouse).
 
 ## 5. Later
 - [ ] Output switch key (USB vs Bluetooth): the old `&out OUT_BLE` (layer 2, X; and

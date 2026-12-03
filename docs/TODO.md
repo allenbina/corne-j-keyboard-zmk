@@ -1,3 +1,12 @@
+## CURRENT STATE (2026-12-02): main is back on ZMK v0.3.0
+Work-laptop pairing failed on every ZMK-main build (even stock main@08a86e6; USB log:
+link dies ~1 ms after the laptop's SMP public key, reason 0x23). Reverted main to
+ZMK v0.3.0 + the old eyelash_corne board + current keymap; confirmed working on the
+work laptop. Shift keys D/K use balanced hold-taps (HMLS/HMRS) so ? = D+/ works.
+The mouse host (Pebble) and the ZMK-main/Zephyr 4.1 work are NOT on main; they live in
+tag `mouse-build-pre-zmk-main` and the rest of this file below describes that history.
+Recovery notes in recovery.md still apply (same bond format).
+
 # TODO — Corne projects
 
 Everything lives on `main` (docs in `docs/`). Work on a feature branch, merge to main.
